@@ -10,7 +10,7 @@
 [![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)]()
 
 
-https://import-react-app-pby2.bolt.host لتجربة
+**[🌐 جرّب المشروع مباشرة](https://import-react-app-pby2.bolt.host)**
 </div>
 
 ---
@@ -155,5 +155,15 @@ phishshield/
 **صُنع بـ ❤️ لرفع الوعي الأمني**
 
 ⭐ إذا أعجبك المشروع، لا تنسَ النجمة!
+
+</div>
+
+
+<!-- author-footer -->
+---
+
+<div align="center">
+
+**Developed by [Hussein Ammar](https://github.com/husseinammr)** · حسين عمار
 
 </div>
