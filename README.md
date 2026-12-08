@@ -164,6 +164,6 @@ phishshield/
 
 <div align="center">
 
-**Developed by [Hussein Ammar](https://github.com/husseinammr)** · حسين عمار
+**Developed by [Hussein Ammar](https://github.com/husseinammar-cy)** · حسين عمار
 
 </div>
