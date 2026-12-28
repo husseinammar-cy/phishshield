@@ -1,3 +1,7 @@
+<!-- banner -->
+<p align="center"><img src="docs/banner.svg" alt="PhishShield" width="100%"></p>
+<!-- /banner -->
+
 # 🛡️ PhishShield — نظام التوعية بالتصيد الإلكتروني
 
 <div align="center">
