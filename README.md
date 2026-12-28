@@ -2,6 +2,8 @@
 <p align="center"><img src="docs/banner.svg" alt="PhishShield" width="100%"></p>
 <!-- /banner -->
 
+<p align="center"><img src="docs/screenshot.png" alt="PhishShield screenshot" width="90%"></p>
+
 # 🛡️ PhishShield — نظام التوعية بالتصيد الإلكتروني
 
 <div align="center">
@@ -14,7 +16,7 @@
 [![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)]()
 
 
-**[🌐 جرّب المشروع مباشرة](https://import-react-app-pby2.bolt.host)**
+**[🌐 جرّب المشروع مباشرة](https://husseinammar-cy.github.io/phishshield/)**
 </div>
 
 ---
@@ -119,7 +121,7 @@ npm install
 npm start
 
 # 4. افتح المتصفح على
-http://localhost:3000
+http://localhost:5173
 ```
 
 ---

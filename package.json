@@ -1,0 +1,23 @@
+{
+  "name": "phishshield",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phishing awareness training platform (demo with sample data)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  },
+  "license": "MIT",
+  "author": "Hussein Ammar"
+}
