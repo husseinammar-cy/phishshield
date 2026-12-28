@@ -3,19 +3,22 @@ import { useState, useEffect, useRef } from "react";
 // ═══════════════════════════════════════════
 // MOCK DATA
 // ═══════════════════════════════════════════
+// ملاحظة منهجية: كل الأرقام هنا بيانات تجريبية للعرض فقط وليست نتائج قياس حقيقية.
+// التعريفات: النقر = ضغط المستلم على الرابط التجريبي | الإبلاغ = إبلاغ المستلم قسم الأمن عن الرسالة
+// معدل النقر = clicked/sent | معدل الإبلاغ = reported/sent (المؤشر الأهم: السلوك الصحيح لا غياب الخطأ)
 const CAMPAIGNS = [
-  { id: "C001", name: "حملة يناير 2025", department: "الموارد البشرية", sent: 45, clicked: 18, aware: 27, date: "2025-01-15" },
-  { id: "C002", name: "حملة فبراير 2025", department: "المالية", sent: 30, clicked: 8, aware: 22, date: "2025-02-10" },
-  { id: "C003", name: "حملة مارس 2025", department: "تقنية المعلومات", sent: 25, clicked: 3, aware: 22, date: "2025-03-05" },
-  { id: "C004", name: "حملة أبريل 2025", department: "المبيعات", sent: 50, clicked: 22, aware: 28, date: "2025-04-20" },
-  { id: "C005", name: "حملة مايو 2025", department: "الإدارة", sent: 20, clicked: 5, aware: 15, date: "2025-05-12" },
+  { id: "C001", name: "حملة يناير 2025", department: "الموارد البشرية", sent: 45, clicked: 18, reported: 12, date: "2025-01-15" },
+  { id: "C002", name: "حملة فبراير 2025", department: "المالية", sent: 30, clicked: 8, reported: 9, date: "2025-02-10" },
+  { id: "C003", name: "حملة مارس 2025", department: "تقنية المعلومات", sent: 25, clicked: 3, reported: 10, date: "2025-03-05" },
+  { id: "C004", name: "حملة أبريل 2025", department: "المبيعات", sent: 50, clicked: 22, reported: 11, date: "2025-04-20" },
+  { id: "C005", name: "حملة مايو 2025", department: "الإدارة", sent: 20, clicked: 5, reported: 6, date: "2025-05-12" },
 ];
 
 const WEEKLY = [
-  { day: "السبت", clicks: 4 }, { day: "الأحد", clicks: 7 },
-  { day: "الاثنين", clicks: 12 }, { day: "الثلاثاء", clicks: 9 },
-  { day: "الأربعاء", clicks: 6 }, { day: "الخميس", clicks: 3 },
-  { day: "الجمعة", clicks: 1 },
+  { day: "السبت", clicks: 5 }, { day: "الأحد", clicks: 9 },
+  { day: "الاثنين", clicks: 16 }, { day: "الثلاثاء", clicks: 12 },
+  { day: "الأربعاء", clicks: 8 }, { day: "الخميس", clicks: 4 },
+  { day: "الجمعة", clicks: 2 },
 ];
 
 const FEED_INIT = [
@@ -29,7 +32,7 @@ const SCENARIO_STEPS = [
   {
     id: 1, actor: "المؤسسة", icon: "🏢", color: "#60a5fa", title: "إرسال بريد تجريبي",
     desc: "يقوم قسم أمن المعلومات بإرسال بريد إلكتروني تجريبي يحتوي على رابط مشبوه للموظفين المستهدفين.",
-    detail: 'من: it-support@company-secure.net\nالموضوع: "عاجل: تحديث كلمة المرور خلال 24 ساعة"\nالرابط: http://company-secure.net/update?id=emp-042',
+    detail: 'من: it-support@company-secure.example\nالموضوع: "عاجل: تحديث كلمة المرور خلال 24 ساعة"\nالرابط: https://company-secure.example/update?id=emp-042',
     warning: null, code: null,
   },
   {
@@ -37,7 +40,7 @@ const SCENARIO_STEPS = [
     desc: "الموظف يرى البريد ولا ينتبه للعلامات التحذيرية الثلاث الواضحة في الرسالة.",
     detail: null,
     warning: [
-      { icon: "🔗", text: "النطاق: company-secure.net (وليس company.com الرسمي)" },
+      { icon: "🔗", text: "النطاق: company-secure.example (وليس النطاق الرسمي للمؤسسة)" },
       { icon: "⏰", text: 'أسلوب الإلحاح: "عاجل خلال 24 ساعة"' },
       { icon: "🎭", text: "انتحال هوية قسم تقنية المعلومات الداخلي" },
     ], code: null,
@@ -65,7 +68,7 @@ app.get('/track/click/:empId', (req, res) => {
   {
     id: 4, actor: "النظام", icon: "⚙️", color: "#a78bfa", title: "تسجيل النقرة في قاعدة البيانات",
     desc: "الباك-إند يحفظ الحدث ويحدّث الإحصائيات في الوقت الفعلي بدون جمع أي بيانات حساسة.",
-    detail: "✅ تم التسجيل: موظف من HR نقر على الرابط\n📊 تحديث لوحة التحكم فوراً\n🔒 لا كلمات مرور — لا بيانات شخصية",
+    detail: "✅ تم التسجيل: موظف من HR نقر على الرابط\n📊 تحديث لوحة التحكم فوراً\n🔒 لا كلمات مرور — معرّف الموظف فقط (بيانات مجهّلة الهوية)",
     warning: null,
     code: `-- تصميم جدول قاعدة البيانات
 CREATE TABLE clicks (
@@ -107,6 +110,14 @@ const empId = params.get('id'); // 'emp-042'
 // ═══════════════════════════════════════════
 // SHARED COMPONENTS
 // ═══════════════════════════════════════════
+// فترة الثقة 95% لنسبة (Wilson) — ضرورية لأن حجم العيّنة صغير (20–50 رسالة لكل حملة)
+function wilson(k, n) {
+  const z = 1.96, p = k / n, d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return [Math.round((c - h) * 100), Math.round((c + h) * 100)];
+}
+
 const TABS = [
   { id: "dashboard", label: "لوحة التحكم", icon: "📊" },
   { id: "campaigns", label: "الحملات", icon: "📧" },
@@ -194,20 +205,20 @@ function DashboardPage() {
 
   const totalSent = CAMPAIGNS.reduce((a, c) => a + c.sent, 0);
   const totalClicked = CAMPAIGNS.reduce((a, c) => a + c.clicked, 0);
-  const totalAware = CAMPAIGNS.reduce((a, c) => a + c.aware, 0);
+  const totalReported = CAMPAIGNS.reduce((a, c) => a + c.reported, 0);
 
   return (
     <div style={{ animation: "fadeIn 0.4s ease" }}>
       <div style={{ marginBottom: 24 }}>
         <h2 style={{ fontSize: 20, fontWeight: 800, color: "#f1f5f9", fontFamily: "Cairo,sans-serif" }}>لوحة التحكم الرئيسية</h2>
-        <p style={{ color: "#64748b", fontSize: 12, marginTop: 3, fontFamily: "Cairo,sans-serif" }}>إحصائيات حملات التوعية بالتصيد الإلكتروني</p>
+        <p style={{ color: "#64748b", fontSize: 12, marginTop: 3, fontFamily: "Cairo,sans-serif" }}>إحصائيات حملات التوعية بالتصيد الإلكتروني — بيانات تجريبية للعرض، والعيّنات صغيرة (20–50 رسالة لكل حملة) فلا تصلح للاستدلال</p>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 20 }}>
-        <StatCard title="إجمالي الرسائل" value={totalSent} subtitle="في جميع الحملات" color="blue" icon="📨" trend={12} />
-        <StatCard title="إجمالي النقرات" value={totalClicked} subtitle="موظف نقر على رابط" color="red" icon="⚠️" trend={-8} />
-        <StatCard title="معدل النقر" value={`${Math.round((totalClicked / totalSent) * 100)}%`} subtitle="نسبة الموظفين الذين نقروا" color="amber" icon="📉" trend={-5} />
-        <StatCard title="معدل الوعي" value={`${Math.round((totalAware / totalSent) * 100)}%`} subtitle="وصلوا لصفحة التوعية" color="green" icon="✅" trend={15} />
+        <StatCard title="إجمالي الرسائل" value={totalSent} subtitle="في جميع الحملات" color="blue" icon="📨" />
+        <StatCard title="إجمالي النقرات" value={totalClicked} subtitle="موظف نقر على رابط" color="red" icon="⚠️" />
+        <StatCard title="معدل النقر" value={`${Math.round((totalClicked / totalSent) * 100)}%`} subtitle={`نسبة من نقروا (فترة ثقة 95%: ${wilson(totalClicked, totalSent)[0]}–${wilson(totalClicked, totalSent)[1]}%)`} color="amber" icon="📉" />
+        <StatCard title="معدل الإبلاغ" value={`${Math.round((totalReported / totalSent) * 100)}%`} subtitle="أبلغوا قسم الأمن عن الرسالة" color="green" icon="✅" />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
@@ -216,17 +227,17 @@ function DashboardPage() {
           <BarChart data={WEEKLY} />
         </div>
         <div style={{ background: "rgba(15,23,42,0.8)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: 22 }}>
-          <h3 style={{ color: "#cbd5e1", fontSize: 13, fontWeight: 700, marginBottom: 18, fontFamily: "Cairo,sans-serif" }}>🏢 معدل الخطر حسب القسم</h3>
+          <h3 style={{ color: "#cbd5e1", fontSize: 13, fontWeight: 700, marginBottom: 18, fontFamily: "Cairo,sans-serif" }}>🏢 معدل النقر حسب القسم</h3>
           {CAMPAIGNS.map((c, i) => <RiskBar key={i} dept={c.department} clicked={c.clicked} sent={c.sent} />)}
         </div>
       </div>
 
       <div style={{ background: "rgba(15,23,42,0.8)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: 22 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h3 style={{ color: "#cbd5e1", fontSize: 13, fontWeight: 700, fontFamily: "Cairo,sans-serif" }}>⚡ سجل النشاط المباشر</h3>
+          <h3 style={{ color: "#cbd5e1", fontSize: 13, fontWeight: 700, fontFamily: "Cairo,sans-serif" }}>⚡ سجل النشاط (محاكاة)</h3>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <div style={{ width: 7, height: 7, background: "#ef4444", borderRadius: "50%", animation: "pulse 1.5s infinite" }} />
-            <span style={{ color: "#ef4444", fontSize: 11, fontFamily: "Cairo,sans-serif" }}>مباشر</span>
+            <span style={{ color: "#ef4444", fontSize: 11, fontFamily: "Cairo,sans-serif" }}>محاكاة</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 260, overflowY: "auto" }}>
@@ -266,7 +277,7 @@ function DashboardPage() {
 function CampaignsPage() {
   const totalSent = CAMPAIGNS.reduce((a, c) => a + c.sent, 0);
   const totalClicked = CAMPAIGNS.reduce((a, c) => a + c.clicked, 0);
-  const totalAware = CAMPAIGNS.reduce((a, c) => a + c.aware, 0);
+  const totalReported = CAMPAIGNS.reduce((a, c) => a + c.reported, 0);
 
   return (
     <div style={{ animation: "fadeIn 0.4s ease" }}>
@@ -282,7 +293,7 @@ function CampaignsPage() {
         {[
           { label: "إجمالي الحملات", val: CAMPAIGNS.length, color: "#60a5fa", icon: "📋" },
           { label: "إجمالي المُرسَل", val: totalSent, color: "#a78bfa", icon: "📨" },
-          { label: "معدل الوعي الكلي", val: `${Math.round((totalAware / totalSent) * 100)}%`, color: "#34d399", icon: "🎯" },
+          { label: "معدل الإبلاغ الكلي", val: `${Math.round((totalReported / totalSent) * 100)}%`, color: "#34d399", icon: "🎯" },
         ].map((item, i) => (
           <div key={i} style={{ background: "rgba(15,23,42,0.8)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: 18, display: "flex", gap: 14, alignItems: "center" }}>
             <span style={{ fontSize: 26 }}>{item.icon}</span>
@@ -298,7 +309,7 @@ function CampaignsPage() {
         <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "Cairo,sans-serif" }}>
           <thead>
             <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}>
-              {["الحملة", "القسم", "التاريخ", "المُرسَل", "النقرات", "الواعون", "نسبة الأمان"].map(h => (
+              {["الحملة", "القسم", "التاريخ", "المُرسَل", "النقرات (فترة ثقة 95%)", "أبلغوا", "نسبة عدم النقر"].map(h => (
                 <th key={h} style={{ padding: "12px 16px", color: "#475569", fontSize: 11, textAlign: "right", fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5 }}>{h}</th>
               ))}
             </tr>
@@ -317,8 +328,8 @@ function CampaignsPage() {
                   </td>
                   <td style={{ padding: "13px 16px", color: "#475569", fontSize: 12 }}>{c.date}</td>
                   <td style={{ padding: "13px 16px", color: "#60a5fa", fontSize: 14, fontWeight: 700 }}>{c.sent}</td>
-                  <td style={{ padding: "13px 16px", color: "#f87171", fontSize: 14, fontWeight: 700 }}>{c.clicked}</td>
-                  <td style={{ padding: "13px 16px", color: "#34d399", fontSize: 14, fontWeight: 700 }}>{c.aware}</td>
+                  <td style={{ padding: "13px 16px", color: "#f87171", fontSize: 14, fontWeight: 700 }}>{c.clicked} <span style={{ color: "#64748b", fontSize: 10, fontWeight: 400 }}>({wilson(c.clicked, c.sent)[0]}–{wilson(c.clicked, c.sent)[1]}%)</span></td>
+                  <td style={{ padding: "13px 16px", color: "#34d399", fontSize: 14, fontWeight: 700 }}>{c.reported}</td>
                   <td style={{ padding: "13px 16px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <div style={{ flex: 1, background: "rgba(255,255,255,0.05)", borderRadius: 99, height: 6, overflow: "hidden" }}>
